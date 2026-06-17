@@ -1,12 +1,25 @@
 import { motion } from 'framer-motion'
 import { FiTarget, FiTrendingUp, FiCalendar } from 'react-icons/fi'
+import { useState } from 'react'
 
 const Campaigns = () => {
-  const campaigns = [
+  const [campaigns, setCampaigns] = useState([
     { id: 1, title: 'Summer Launch 2026', status: 'Active', progress: 75, spent: '$4,200', budget: '$5,000' },
     { id: 2, title: 'Q3 Retargeting', status: 'Active', progress: 40, spent: '$1,200', budget: '$3,000' },
     { id: 3, title: 'Black Friday Prep', status: 'Draft', progress: 0, spent: '$0', budget: '$10,000' },
-  ]
+  ])
+
+  const handleNewCampaign = () => {
+    const newCamp = {
+      id: Date.now(),
+      title: `New Campaign ${campaigns.length + 1}`,
+      status: 'Draft',
+      progress: 0,
+      spent: '$0',
+      budget: '$5,000'
+    }
+    setCampaigns([newCamp, ...campaigns])
+  }
 
   return (
     <div className="p-4 md:p-6 lg:p-8 max-w-7xl mx-auto space-y-8 flex-1 w-full flex flex-col">
@@ -15,7 +28,7 @@ const Campaigns = () => {
           <h1 className="text-3xl font-bold tracking-tight text-gradient-primary">Campaigns</h1>
           <p className="text-color-text-muted mt-1">Manage and track your marketing campaigns.</p>
         </div>
-        <button className="btn-pro flex items-center gap-2 px-5 py-2.5">
+        <button className="btn-pro flex items-center gap-2 px-5 py-2.5" onClick={handleNewCampaign}>
           <FiTarget className="w-5 h-5" />
           <span>New Campaign</span>
         </button>

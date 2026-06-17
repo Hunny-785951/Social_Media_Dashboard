@@ -195,30 +195,30 @@
 
   /* Premium Button Styles */
   .btn-pro {
-    --space-indigo: #22223bff;
-    --dusty-grape: #4a4e69ff;
-    --lilac-ash: #9a8c98ff;
-    --almond-silk: #c9ada7ff;
-    --parchment: #f2e9e4ff;
-
     position: relative;
-    background: linear-gradient(135deg, var(--space-indigo), var(--dusty-grape));
-    color: var(--parchment);
+    background: linear-gradient(135deg, var(--color-grad-1), var(--color-grad-2));
+    color: #ffffff;
     font-weight: 600;
-    border: 1px solid var(--dusty-grape);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 9999px;
     padding: 0.5rem 1.5rem;
     overflow: hidden;
     transition: all 0.3s ease;
     z-index: 1;
-    box-shadow: 0 4px 15px rgba(34, 34, 59, 0.2);
+    box-shadow: 0 4px 15px var(--bg-mesh-1);
+    cursor: pointer;
+  }
+
+  .btn-pro:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px var(--bg-mesh-1);
   }
 
   .btn-pro::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(135deg, var(--dusty-grape), var(--lilac-ash));
+    background: linear-gradient(135deg, var(--color-grad-2), var(--color-grad-3));
     z-index: -1;
     transition: opacity 0.3s ease;
     opacity: 0;
@@ -226,8 +226,8 @@
 
   .btn-pro:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(74, 78, 105, 0.3);
-    border-color: var(--lilac-ash);
+    box-shadow: 0 8px 25px var(--bg-mesh-2);
+    border-color: rgba(255, 255, 255, 0.3);
     color: #ffffff;
   }
 
